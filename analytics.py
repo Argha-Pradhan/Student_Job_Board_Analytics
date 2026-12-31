@@ -1,8 +1,16 @@
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 
-df=pd.read_csv('job-board-applications.csv')
+# ==========================================
+# Student Job Board Analytics
+# Data Cleaning and Preparation
+# ==========================================
+
+import pandas as pd
+
+
+
+# 1. Load Dataset
+df = pd.read_csv("job-board-applications.csv")
+# 1.1 Dataset analysis 
 # print(df.shape)
 # print(df.head(),"\n")
 # print(df.info(),"\n")
@@ -34,7 +42,7 @@ df=pd.read_csv('job-board-applications.csv')
 # print(dates.min(), dates.max())
 # print(dates.isnull().sum())
 
-
+# 2. Standardize Categorical Columns
 categorical_cols = [
     "role_category",
     "work_mode",
@@ -51,23 +59,36 @@ for col in categorical_cols:
         .str.lower()
         .str.replace("-", "_", regex=False)
     )
+
+
+# 3. Remove Duplicate Applications
+# Each application_id should represent one unique application
 df = df.drop_duplicates(subset="application_id", keep="first")
+
+
+# 4. Handle Missing Values
 df["source"] = df["source"].fillna("unknown")
+
+
+# 5. Convert Date Column
 df["applied_on"] = pd.to_datetime(df["applied_on"])
 
-print("Shape:", df.shape)
 
-print("Duplicate IDs:",
+# 6. Validate Cleaned Dataset
+print("Dataset Shape:", df.shape)
+
+print("\nDuplicate Application IDs:",
       df["application_id"].duplicated().sum())
 
-print("Work modes:",
-      df["work_mode"].unique())
+print("\nUnique Work Modes:")
+print(df["work_mode"].unique())
 
-print("Sources:",
-      df["source"].unique())
+print("\nUnique Sources:")
+print(df["source"].unique())
 
-print("Missing values:\n",
-      df.isnull().sum())
+print("\nMissing Values:")
+print(df.isnull().sum())
 
 
+# 7. Export Cleaned Dataset
 df.to_csv("applications_cleaned.csv", index=False)
