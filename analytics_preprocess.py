@@ -91,4 +91,16 @@ print(df.isnull().sum())
 
 
 # 7. Export Cleaned Dataset
-df.to_csv("applications_cleaned.csv", index=False)
+df["days_to_first_reply"] = pd.to_numeric(
+    df["days_to_first_reply"], errors="coerce"
+).astype("Int64")
+
+df["stipend_inr_month"] = pd.to_numeric(
+    df["stipend_inr_month"], errors="coerce"
+).astype("Int64")
+
+df.to_csv(
+    "applications_cleaned.csv",
+    index=False,
+    na_rep=""
+)
