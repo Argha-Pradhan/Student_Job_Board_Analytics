@@ -1,0 +1,12 @@
+Student Job Board Analytics 
+The analysis of 1,200 applications from July to September 2026 produced three key findings.
+
+Q1. Hiring by source: Referrals had the highest overall hiring rate at 10.74 hires per 100 applications, followed by email (8.13) and search (5.69). However, the leading source varied by role: search performed best in Data and Finance, referrals in Design and Marketing, college sourcing in Operations, and email in Software. This indicates that a single sourcing strategy may not be equally effective across all role categories.
+
+Q2. Application completion: Applicants completing all four steps had a shortlisting rate of 48.39%, compared with 9.28% among those completing fewer steps. This represents a difference of approximately 39.10 percentage points, indicating a strong association between completing the application process and being shortlisted.
+
+Q3. Reply times: Paid roles received replies in an average of 3.22 days, compared with 7.62 days for unpaid roles. The no-reply rates were 13.08% and 29.61%, respectively. This gap is substantial and worth addressing.
+
+Recommendation for next month: Prioritise referral-based sourcing while monitoring results by role category. Also, review follow-up practices for unpaid positions and encourage applicants to complete all four application steps.
+
+Data caveats: Fifteen applications had unknown sources. Missing reply times were treated as no recorded reply, not necessarily permanent non-response. These findings show associations, not causation, and are based on a limited three-month dataset.
